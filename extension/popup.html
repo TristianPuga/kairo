@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Kairo</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img src="icons/32.png" alt="" width="22" height="22"> <b>Kairo</b>
+  <button id="tab-info" class="link" type="button">Your info</button></header>
+
+<section id="main">
+  <button id="fill" class="primary">Fill this application</button>
+  <p id="status" class="muted">Open a job application, then click.</p>
+  <div id="after" hidden>
+    <p class="legend"><span class="dot g"></span>filled <span class="dot y"></span>still needs you</p>
+    <button id="track" type="button">Mark as applied in Kairo</button>
+  </div>
+</section>
+
+<form id="info" hidden>
+  <div class="two"><input name="firstName" placeholder="First name" aria-label="First name"><input name="lastName" placeholder="Last name" aria-label="Last name"></div>
+  <input name="email" type="email" placeholder="Email" aria-label="Email">
+  <input name="phone" placeholder="Phone" aria-label="Phone">
+  <input name="location" placeholder="City, State" aria-label="Location">
+  <input name="school" placeholder="School" aria-label="School">
+  <input name="linkedin" placeholder="LinkedIn URL" aria-label="LinkedIn URL">
+  <input name="github" placeholder="GitHub URL" aria-label="GitHub URL">
+  <input name="website" placeholder="Website (optional)" aria-label="Website">
+  <label class="file"><span id="resume-name">Add resume (PDF)</span><input id="resume" type="file" accept=".pdf,.doc,.docx"></label>
+  <input name="kairoUrl" placeholder="Kairo site address" aria-label="Kairo site address">
+  <button class="primary">Save</button>
+  <p class="muted small">Saved only in this browser. Never uploaded.</p>
+</form>
+<script src="popup.js"></script>
+</body>
+</html>

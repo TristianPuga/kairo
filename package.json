@@ -1,0 +1,25 @@
+{
+  "name": "kairo",
+  "version": "0.1.0",
+  "description": "Find jobs that fit your resume, fill applications, and track replies from your inbox, all free.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-jobs.js",
+    "start": "python3 -m http.server 8000 -d site",
+    "test": "node --test test/test.js test/inbox.test.js test/enrich.test.js",
+    "apply": "node apply/apply.js",
+    "test:apply": "node --test test/apply.test.js",
+    "setup:apply": "npm install && npx playwright install chromium",
+    "inbox": "node apply/inbox.js",
+    "test:extension": "node --test test/extension.test.js"
+  },
+  "dependencies": {
+    "imapflow": "^2.15.0",
+    "mailparser": "^3.15.5",
+    "playwright": "^1.66.0",
+    "pdfjs-dist": "3.11.174"
+  }
+}

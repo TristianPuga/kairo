@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo: jobs that fit you</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%23FF5A36%22/%3E%3Crect%20x%3D%2238%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%2260%22%20rx%3D%228%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M54%2C64%20C72%2C64%2074%2C46%2084%2C41%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2280%22%20r%3D%229.5%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#FF5A36"/><rect x="38" y="30" width="16" height="60" rx="8" fill="#fff"/><path d="M54,64 C72,64 74,46 84,41" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><circle cx="84" cy="80" r="9.5" fill="#fff"/></svg></span> Kairo</div>
+    <div class="right"><nav><button id="tab-find">Find</button><button id="tab-tracked">Tracked</button></nav><button id="theme" class="icon" type="button"></button></div>
+  </div>
+</header>
+<div class="hero wrap"><h1>Jobs that fit you.</h1></div>
+<main class="wrap">
+  <aside>
+    <form id="filters" class="panel">
+      <div class="resume">
+        <label class="filebtn upload">Match my resume<input id="resume" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label>
+        <div id="resume-info" hidden>
+          <div id="skills" class="chips"></div>
+          <button id="resume-clear" type="button" class="link">Remove resume</button>
+        </div>
+      </div>
+      <input id="keywords" placeholder="Search: software, math" aria-label="Search words">
+      <input id="locations" placeholder="Location: San Jose, Remote" aria-label="Locations">
+      <input id="exclude" placeholder="Exclude: senior, PhD" aria-label="Exclude words">
+      <input id="minPay" type="number" min="0" placeholder="Min $/hr" aria-label="Minimum dollars per hour">
+      <fieldset>
+        <legend class="sr">Job type</legend>
+        <label class="chip"><input type="checkbox" name="type" value="internship" checked><span>Intern</span></label>
+        <label class="chip"><input type="checkbox" name="type" value="part-time" checked><span>Part-time</span></label>
+        <label class="chip"><input type="checkbox" name="type" value="full-time" checked><span>Full-time</span></label>
+      </fieldset>
+      <label class="row"><input id="hideUnknownPay" type="checkbox"> Has pay listed</label>
+    </form>
+    <div id="tracked-tools" class="panel" hidden>
+      <form id="add">
+        <input name="title" placeholder="Job title" aria-label="Job title" required>
+        <input name="company" placeholder="Company" aria-label="Company" required>
+        <input name="url" type="url" placeholder="Link" aria-label="Link">
+        <button class="primary">Add</button>
+      </form>
+      <div class="pair"><button id="export" type="button">Backup</button><label class="filebtn">Restore<input id="import" type="file" accept=".json"></label></div>
+    </div>
+  </aside>
+  <section>
+    <div class="summary"><strong id="count"></strong><span class="right"><select id="sort" aria-label="Sort" hidden><option value="match">Best match</option><option value="new">Newest</option></select><span id="note" class="muted"></span></span></div>
+    <div id="flow" class="flow" hidden>
+      <div id="flow-chart"></div>
+      <button id="save-chart" type="button">Save image</button>
+    </div>
+    <div id="list"></div>
+    <button id="more" hidden>Show more</button>
+  </section>
+</main>
+<footer class="wrap muted">Data: <a href="https://github.com/SimplifyJobs">SimplifyJobs</a></footer>
+<script src="filter.js"></script>
+<script src="sankey.js"></script>
+<script src="resume.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "simplify": [
+    { "type": "internship", "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json" },
+    { "type": "full-time", "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json" }
+  ],
+  "greenhouse": ["stripe"],
+  "lever": ["palantir"],
+  "ashby": ["ramp"]
+}

@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body><form>
+<label for="em">Email</label><input id="em" type="email" required>
+<label for="fn">First name</label><input id="fn" required>
+<label for="cv">Resume</label><input id="cv" type="file" required>
+</form>
+<script>
+// Like React: the page keeps its own copy of each value and only updates it on input events.
+window.state = {};
+const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => state[el.id] = el.type === "file" ? el.files[0]?.name : el.value));
+</script></body></html>

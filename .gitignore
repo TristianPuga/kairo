@@ -1,0 +1,9 @@
+site/jobs.json
+node_modules/
+apply/profile.json
+apply/.browser/
+apply/*.pdf
+apply/*.docx
+my-applications*.json
+apply/.env
+apply/.inbox-seen.json
