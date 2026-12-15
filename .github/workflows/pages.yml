@@ -24,6 +24,9 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run fetch
+        env:
+          USAJOBS_KEY: ${{ secrets.USAJOBS_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

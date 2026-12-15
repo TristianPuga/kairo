@@ -1,9 +1,10 @@
-site/jobs.json
-node_modules/
-apply/profile.json
-apply/.browser/
-apply/*.pdf
 apply/*.docx
-my-applications*.json
+apply/*.pdf
+apply/.browser/
 apply/.env
 apply/.inbox-seen.json
+apply/profile.json
+my-applications*.json
+node_modules/
+site/jobs.json
+site/sources-report.json

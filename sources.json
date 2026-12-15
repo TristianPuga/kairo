@@ -3,7 +3,52 @@
     { "type": "internship", "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json" },
     { "type": "full-time", "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json" }
   ],
-  "greenhouse": ["stripe"],
-  "lever": ["palantir"],
-  "ashby": ["ramp"]
+  "greenhouse": [
+    "stripe",
+    { "board": "janestreet", "name": "Jane Street", "domain": "janestreet.com", "math": true },
+    { "board": "wehrtyou", "name": "Hudson River Trading", "domain": "hudsonrivertrading.com", "math": true },
+    { "board": "drweng", "name": "DRW", "domain": "drw.com", "math": true },
+    { "board": "imc", "name": "IMC Trading", "domain": "imc.com", "math": true },
+    { "board": "fiveringsllc", "name": "Five Rings", "domain": "fiverings.com", "math": true },
+    { "board": "point72", "name": "Point72", "domain": "point72.com", "math": true },
+    { "board": "pdtpartners", "name": "PDT Partners", "domain": "pdtpartners.com", "math": true },
+    { "board": "virtu", "name": "Virtu Financial", "domain": "virtu.com", "math": true },
+    { "board": "flowtraders", "name": "Flow Traders", "domain": "flowtraders.com", "math": true },
+    { "board": "dvtrading", "name": "DV Trading", "domain": "dvtrading.co", "math": true },
+    { "board": "davinciderivatives", "name": "Da Vinci", "domain": "davincitrading.com", "math": true },
+    { "board": "exoduspoint", "name": "ExodusPoint", "domain": "exoduspoint.com", "math": true },
+    { "board": "grahamcapitalmanagement", "name": "Graham Capital Management", "domain": "grahamcapital.com", "math": true },
+    { "board": "gravitonresearchcapital", "name": "Graviton", "domain": "gravitontrading.com", "math": true },
+    { "board": "quberesearchandtechnologies", "name": "Qube Research & Technologies", "domain": "qube-rt.com", "math": true },
+    { "board": "voloridgeinvestmentmanagement", "name": "Voloridge", "domain": "voloridge.com", "math": true },
+    { "board": "winton", "name": "Winton", "domain": "winton.com", "math": true },
+    { "board": "bridgewater89", "name": "Bridgewater Associates", "domain": "bridgewater.com", "math": true },
+    { "board": "sevenresearch", "name": "Seven Research", "math": true },
+    { "board": "transmarketgroup", "name": "TransMarket Group", "domain": "transmarketgroup.com", "math": true },
+    { "board": "eclipsetrading", "name": "Eclipse Trading", "domain": "eclipsetrading.com", "math": true },
+    { "board": "mavensecuritiesholdingltd", "name": "Maven Securities", "domain": "mavensecurities.com", "math": true },
+    { "board": "krollbondratingagency", "name": "KBRA", "domain": "kbra.com", "math": true },
+    { "board": "optiverus", "name": "Optiver", "domain": "optiver.com", "math": true },
+    { "board": "jumptrading", "name": "Jump Trading", "domain": "jumptrading.com", "math": true },
+    { "board": "akunacapital", "name": "Akuna Capital", "domain": "akunacapital.com", "math": true },
+    { "board": "towerresearchcapital", "name": "Tower Research Capital", "domain": "tower-research.com", "math": true }
+  ],
+  "lever": [
+    "palantir",
+    { "board": "belvederetrading", "name": "Belvedere Trading", "domain": "belvederetrading.com", "math": true },
+    { "board": "wintermute-trading", "name": "Wintermute", "domain": "wintermute.com", "math": true },
+    { "board": "intropic", "name": "Intropic", "math": true }
+  ],
+  "ashby": [
+    "ramp",
+    { "board": "voleon", "name": "The Voleon Group", "domain": "voleon.com", "math": true },
+    { "board": "old-mission-capital", "name": "Old Mission", "domain": "oldmissioncapital.com", "math": true },
+    { "board": "teza-technologies", "name": "Teza Technologies", "math": true },
+    { "board": "keyrock", "name": "Keyrock", "domain": "keyrock.com", "math": true },
+    { "board": "Talos-Trading", "name": "Talos", "domain": "talos.com", "math": true }
+  ],
+  "usajobs": {
+    "note": "Federal math jobs with real closing dates. Needs USAJOBS_KEY and USAJOBS_EMAIL repository secrets (free key from developer.usajobs.gov).",
+    "series": "1510;1515;1520;1529;1530"
+  }
 }

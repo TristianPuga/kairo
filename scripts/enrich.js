@@ -34,7 +34,7 @@ function readBoard(kind, board, data) {
   if (kind === "greenhouse") for (const j of data.jobs || []) out[String(j.id)] = { raw: n.fromGreenhouse({ jobs: [j] }, board)[0] };
   if (kind === "lever") for (const j of data || []) out[j.id] = { raw: n.fromLever([j], board)[0] };
   if (kind === "ashby") for (const j of data.jobs || []) out[j.id] = { raw: n.fromAshby({ jobs: [j] }, board)[0] };
-  for (const k in out) { const r = out[k].raw; out[k] = { skills: skillsIn(r._text + " " + r.title), payMin: r.payMin, payMax: r.payMax }; }
+  for (const k in out) { const r = out[k].raw; out[k] = { skills: skillsIn(r._text + " " + r.title), payMin: r.payMin, payMax: r.payMax, deadline: r.deadline }; }
   return out;
 }
 
@@ -59,6 +59,7 @@ async function enrich(jobs, getJson, { concurrency = 12, log = () => {} } = {}) 
           const hit = info[id];
           if (!hit) continue;
           job.skills = hit.skills; added++;
+          if (hit.deadline && !job.deadline) job.deadline = hit.deadline;
           if (job.payMax == null && hit.payMax != null) { job.payMin = hit.payMin; job.payMax = hit.payMax; }
         }
       } catch { failed++; }

@@ -85,6 +85,22 @@ Gmail app password: turn on 2-Step Verification, then Google Account > Security 
 
 Without Ollama, those questions stay blank for you, and email sorting uses the rules. Pick another model with `KAIRO_MODEL=qwen3:4b` in `apply/.env`.
 
+## Math and quant jobs
+
+Pick **Math & quant** in the Field menu. It includes quant, trading, actuarial, statistics, operations research and cryptography roles from the internship lists, plus every opening at about 40 quant and trading firms (Jane Street, Hudson River Trading, DRW, IMC, Five Rings, Point72 and more; see `sources.json`).
+
+**Federal math jobs (optional, free).** USAJOBS lists government mathematician, statistician, actuary and operations research jobs, with real closing dates. To include them:
+
+1. Request a free key at https://developer.usajobs.gov/apirequest/ (it arrives by email, usually within a day).
+2. In your repository: Settings > Secrets and variables > Actions > New repository secret. Add `USAJOBS_KEY` (the key) and `USAJOBS_EMAIL` (the email you used).
+3. Run the "Update jobs and publish site" workflow.
+
+## Apply-by dates
+
+Jobs show **Apply by** when a deadline is known, in coral when it is a week away or less. Sort by **Closing soon** to see them first. Dates come from USAJOBS and from deadline sentences in Greenhouse, Lever and Ashby descriptions ("applications close January 15"). Most companies never post one, so expect dates on a small share of jobs. Jobs past their date are removed each day.
+
+See which sources worked in the latest update: `/sources-report.json` on your site.
+
 ## Add companies
 
 Edit `sources.json`. Use the company's name from its careers page address:

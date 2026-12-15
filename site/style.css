@@ -154,6 +154,9 @@ footer { padding-block: 2.5rem; }
 .chip-s { font-size: .75rem; padding: .1rem .55rem; border-radius: 99px; background: var(--field); color: var(--soft); }
 .link { background: none; padding: 0; color: var(--accent); font-size: .8rem; justify-self: start; }
 #sort { font-size: .8rem; padding: .25rem .6rem; border-radius: 99px; color: var(--accent); }
+#field { width: 100%; padding: .55rem .75rem; border-radius: 10px; background: var(--field); }
+.due { font-size: .75rem; font-weight: 600; color: var(--soft); white-space: nowrap; }
+.due.soon { color: light-dark(#c43d1c, #ff7a5c); }
 .mail { font-size: .8rem; margin-top: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fit { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; }
 .fit.great { color: light-dark(#1d7a34, #30d158); background: color-mix(in srgb, currentColor 14%, transparent); }

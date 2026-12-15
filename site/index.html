@@ -25,6 +25,15 @@
           <button id="resume-clear" type="button" class="link">Remove resume</button>
         </div>
       </div>
+      <select id="field" aria-label="Field">
+        <option value="all">All fields</option>
+        <option value="math">Math &amp; quant</option>
+        <option value="software">Software</option>
+        <option value="data">Data &amp; AI</option>
+        <option value="hardware">Hardware</option>
+        <option value="product">Product &amp; design</option>
+        <option value="other">Other</option>
+      </select>
       <input id="keywords" placeholder="Search: software, math" aria-label="Search words">
       <input id="locations" placeholder="Location: San Jose, Remote" aria-label="Locations">
       <input id="exclude" placeholder="Exclude: senior, PhD" aria-label="Exclude words">
@@ -48,7 +57,7 @@
     </div>
   </aside>
   <section>
-    <div class="summary"><strong id="count"></strong><span class="right"><select id="sort" aria-label="Sort" hidden><option value="match">Best match</option><option value="new">Newest</option></select><span id="note" class="muted"></span></span></div>
+    <div class="summary"><strong id="count"></strong><span class="right"><select id="sort" aria-label="Sort"><option value="match">Best match</option><option value="new">Newest</option><option value="due">Closing soon</option></select><span id="note" class="muted"></span></span></div>
     <div id="flow" class="flow" hidden>
       <div id="flow-chart"></div>
       <button id="save-chart" type="button">Save image</button>

@@ -20,6 +20,7 @@ let shown = PAGE;
 
 function settings() {
   return {
+    field: $("field").value,
     keywords: $("keywords").value,
     exclude: $("exclude").value,
     locations: $("locations").value,
@@ -33,6 +34,7 @@ function restoreSettings() {
   const s = load("settings", null);
   if (!s) return;
   for (const k of ["keywords", "exclude", "locations"]) $(k).value = s[k] || "";
+  $("field").value = s.field || "all";
   $("minPay").value = s.minPay || "";
   $("hideUnknownPay").checked = !!s.hideUnknownPay;
   document.querySelectorAll("[name=type]").forEach(c => c.checked = s.types.includes(c.value));
@@ -85,6 +87,11 @@ function card(job) {
   if (view === "tracked" && entry?.lastEmail?.subject) info.append(el("p", "✉ " + entry.lastEmail.subject, "mail muted"));
   const side = el("div", "", "side");
   if (pay) side.append(el("span", pay, "pay"));
+  if (job.deadline) {
+    const days = Math.round((new Date(job.deadline + "T23:59") - Date.now()) / 864e5);
+    const when = new Date(job.deadline + "T00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    side.append(el("span", "Apply by " + when, "due" + (days <= 7 ? " soon" : "")));
+  }
   const fit = scores.get(job.id);
   if (fit != null && view === "find") side.append(el("span", fit + "%", "fit " + (fit >= 70 ? "great" : fit >= 40 ? "good" : "low")));
   if (date) side.append(el("span", date, "muted"));
@@ -119,9 +126,14 @@ function render() {
   const list = view === "find"
     ? jobs.filter(j => matches(j, settings()))
     : Object.values(tracked).map(e => e.job);
-  if (view === "find" && profile && $("sort").value === "match")
+  const sort = $("sort").value;
+  if (view === "find" && profile && sort === "match")
     list.sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || (b.posted || "").localeCompare(a.posted || ""));
-  $("sort").hidden = !profile || view !== "find";
+  if (view === "find" && sort === "due")   // jobs with a deadline first, soonest first
+    list.sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+  $("sort").hidden = view !== "find";
+  $("sort").options[0].hidden = !profile;
+  if (!profile && sort === "match") $("sort").value = "new";
   $("count").textContent = view === "find" ? `${list.length.toLocaleString()} jobs` : `${list.length} tracked`;
   $("list").replaceChildren(...list.slice(0, shown).map(card));
   if (!list.length) $("list").append(el("p", view === "find" ? "No matches." : "Nothing tracked yet."));
